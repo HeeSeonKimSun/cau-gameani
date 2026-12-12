@@ -41,7 +41,7 @@ a:hover .g,figure:hover .g{filter:none}
 
 body{padding-left:248px}
 .rail{position:fixed;left:0;top:0;bottom:0;width:248px;border-right:1px solid #000;padding:26px 24px;display:flex;flex-direction:column;background:#fff;overflow:auto}
-.rail .logo img{height:auto;width:100%}
+.rail .logo img{height:auto;width:calc(100% + 12px);max-width:none}  /* 12/12 본인 「로고 살짝 더 크게」: 200→212px(6%), 오른쪽 여백 쪽으로만. 옛 값 width:100% */
 .rnav{list-style:none;margin:44px 0 0;padding:0}
 .rnav>li>a{display:block;font-size:22px;font-weight:700;letter-spacing:-.025em;padding:5px 0}
 .rnav>li>a .en{display:none;color:var(--blue);letter-spacing:-.01em}
@@ -128,7 +128,7 @@ body{padding-left:248px}
 @media (max-width:980px){
  body{padding-left:0}
  .rail{position:sticky;top:0;bottom:auto;width:auto;flex-direction:row;align-items:center;padding:12px var(--g);border-right:0;border-bottom:1px solid #000;z-index:20;overflow:visible}
- .rail .logo img{height:30px;width:auto}
+ .rail .logo img{height:34px;width:auto}  /* 12/12 30→34px(13%) 본인 「34도 보여줘」, 옛 값 30px */
  .rnav,.rail-low{display:none}
  .menu-btn{display:block;margin-left:auto}
  .hg,.tri{grid-template-columns:1fr}
