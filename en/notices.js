@@ -19,7 +19,7 @@ GA.view=function(id){var el=document.getElementById(id);if(!el)return;var p=new 
  var prev=all[i+1],next=all[i-1];
  el.innerHTML='<div class="view-h"><span class="badge" style="margin:0">'+esc(CAT[r['분류']]||r['분류'])+'</span><h2>'+esc(r['제목'])+'</h2><div class="view-meta"><span>Posted '+dot(r['날짜'])+'</span><span>By Dept. of Game Contents & Animation</span></div></div><div class="view-body">'+body+att+'</div>'
  +'<div class="prevnext">'+(prev?'<a href="'+url(prev)+'"><span>Previous</span>'+esc(prev['제목'])+'</a>':'')+(next?'<a href="'+url(next)+'"><span>Next</span>'+esc(next['제목'])+'</a>':'')+'</div><p style="margin-top:24px"><a class="more" href="sub.html#notice">← List</a></p>';
- document.title=r['제목']+' | Game Contents & Animation, CAU'};
+ document.title=r['제목']+' | Dep. Game contents & Animation, Chung-Ang University'};
 GA.on=function(f){GA.subs.push(f);f()};
 window.__gaNotice=function(res){try{var cols=res.table.cols.map(function(c){return(c.label||'').trim()});var rows=res.table.rows.map(function(rw){var o={};rw.c.forEach(function(c,i){o[cols[i]]=c?(c.v!=null&&String(c.v).indexOf('Date(')===0?c.v:(c.f!=null&&typeof c.v!=='string'?c.f:c.v)):''});return o});
  if(rows.length&&cols.indexOf('제목')>=0){GA.data=norm(rows);GA.subs.forEach(function(f){f()})}}catch(e){}};

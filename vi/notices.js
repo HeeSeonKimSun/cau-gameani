@@ -19,7 +19,7 @@ GA.view=function(id){var el=document.getElementById(id);if(!el)return;var p=new 
  var prev=all[i+1],next=all[i-1];
  el.innerHTML='<div class="view-h"><span class="badge" style="margin:0">'+esc(CAT[r['분류']]||r['분류'])+'</span><h2>'+esc(r['제목'])+'</h2><div class="view-meta"><span>Ngày đăng '+dot(r['날짜'])+'</span><span>Đăng bởi Chuyên ngành Nội dung Game & Hoạt hình</span></div></div><div class="view-body">'+body+att+'</div>'
  +'<div class="prevnext">'+(prev?'<a href="'+url(prev)+'"><span>Bài trước</span>'+esc(prev['제목'])+'</a>':'')+(next?'<a href="'+url(next)+'"><span>Bài sau</span>'+esc(next['제목'])+'</a>':'')+'</div><p style="margin-top:24px"><a class="more" href="sub.html#notice">← Danh sách</a></p>';
- document.title=r['제목']+' | Nội dung Game & Hoạt hình, ĐH Chung-Ang'};
+ document.title=r['제목']+' | Chuyên ngành Nội dung Game & Hoạt hình, Đại học Chung-Ang'};
 GA.on=function(f){GA.subs.push(f);f()};
 window.__gaNotice=function(res){try{var cols=res.table.cols.map(function(c){return(c.label||'').trim()});var rows=res.table.rows.map(function(rw){var o={};rw.c.forEach(function(c,i){o[cols[i]]=c?(c.v!=null&&String(c.v).indexOf('Date(')===0?c.v:(c.f!=null&&typeof c.v!=='string'?c.f:c.v)):''});return o});
  if(rows.length&&cols.indexOf('제목')>=0){GA.data=norm(rows);GA.subs.forEach(function(f){f()})}}catch(e){}};
